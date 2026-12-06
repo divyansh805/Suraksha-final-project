@@ -19,10 +19,9 @@ A healthcare-first disaster response platform connecting citizens, hospitals and
 ## A closer look
 
 ### The SURAKSHA experience
-![SURAKSHA homepage](assets/suraksha-homepage.webp)
+![SURAKSHA homepage](suraksha-homepage.webp)
 
-### Four integrated modules
-![SURAKSHA modules](assets/suraksha-modules.webp)
+![SURAKSHA modules](suraksha-modules.webp)
 
 ---
 
