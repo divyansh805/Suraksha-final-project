@@ -1,59 +1,219 @@
-# SURAKSHA — Care Beyond Crisis (India Edition)
+<div align="center">
 
-**Healthcare-First Disaster Response & Coordination Ecosystem**  
-*Move from mapping disaster events to understanding healthcare dependencies, preventing treatment interruptions and coordinating verified human response anywhere in India.*
+# SURAKSHA
+### Care Beyond Crisis
 
-## Four Flagship Modules
+**A healthcare-first disaster response and emergency coordination platform.**
 
-1. **CareGraph — Healthcare Dependency Intelligence**  
-   Evaluates downstream hospital vulnerabilities for any Indian city, district, state, or village by joining official NDMA SACHET CAP alerts, ephemeral Google Places medical discovery (strictly labeled **Capacity Unknown** until confirmed), CSV/Excel district hospital imports, and staff-verified oxygen/power/dialysis dependency records.
-2. **CareClock — Prevent Treatment Interruptions**  
-   Tracks clinician-entered continuity deadlines across dialysis, oxygen dependency, insulin cold-chain, maternal care, and critical post-op care with transparent rule-based CareClock alerts and audit history. Restricted to authenticated Hospital Staff, Hospital In-charges, and District Coordinators.
-3. **RescueTrack — Citizen-Visible Rescue & Dispatch**  
-   30-second mobile-first intake with IndexedDB (`suraksha_offline_db`) offline queuing, idempotent `clientTempId` sync, automated duplicate/spam proximity hints, 108/ambulance/medical dispatch, and private citizen lookup via Reference + Secret Claim Code.
-4. **FamilyLink — Verified Family Reunification**  
-   Privacy-masked missing-person and rescued-person dossiers with non-authoritative candidate suggestions, mandatory human identity verification gates, and consent-controlled family notification.
+Connecting medical resources, urgent care priorities, rescue coordination and family safety — in one unified ecosystem.
 
-*Suraksha-Mesh operates purely as a supporting offline PWA + IndexedDB resilience layer—not a fifth module.*
+<br/>
 
----
+[![React](https://img.shields.io/badge/Frontend-React-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js-43853D?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
+[![Maps](https://img.shields.io/badge/Maps-Google%20Maps-4285F4?style=flat-square&logo=googlemaps&logoColor=white)](https://mapsplatform.google.com/)
 
-## India Data Sources & Honest Boundaries
+<br/>
 
-| Source | Status | What Is Integrated & Real Limitations |
-|---|---|---|
-| **NDMA SACHET CAP Feed** (`sachet.ndma.gov.in`) | Live JSON + SQLite snapshot fallback | Live Common Alerting Protocol (CAP) alerts matched geographically to any selected Indian incident radius. If temporarily unreachable, cached SQLite snapshots are explicitly labeled `Stale`. |
-| **Google Maps Platform** (`Maps JS`, `Places API New`, `Routes API`) | Live client-side with `region=IN` | Ephemeral discovery of Indian hospitals/clinics (`Place.searchNearby`) and road distance estimates. **Places listings never fabricate ICU beds, oxygen hours, or operational readiness.** |
-| **IMD** (`mausam.imd.gov.in`) | `Not connected` / IP-whitelist restricted | Meteorological warning JSON endpoints return `401 IP whitelisting required` for unapproved hosts. Labeled honestly; never simulated. |
-| **CWC Flood Forecast & ISRO Bhuvan** | `Unavailable` / restricted | National telemetry feeds require departmental credentials or host whitelisting. |
-| **State SDMAs & District Hospital Rosters** | Staff-verified / CSV import | Supported via verified CSV/XLSX bulk import (`FacilityImportModal`), marking unverified rows `Unverified` until Hospital In-charge / Coordinator sign-off. |
+**BECAUSE EVERY SECOND MATTERS. EVERY LIFE COUNTS.**
+
+</div>
 
 ---
 
-## Environment Configuration
+## The idea
 
-Copy `.env.example` to `.env` or set secrets via your host/AI Studio UI:
+During a disaster, the challenge is not just knowing *where* an emergency is happening. It is knowing **who needs medical attention, which healthcare resources may be relevant, what is disrupting access, and how families and responders can stay coordinated.**
 
-- `VITE_GOOGLE_MAPS_API_KEY`: Browser Google Maps Platform key (`Maps JavaScript API`, `Places API (New)`, `Routes API` enabled). Restrict the key to HTTP referrers and these 3 APIs in Google Cloud Console before public deployment. If exhausted under a free/demo quota (Case A), the app automatically activates manual Indian search, coordinate pins, and offline directory fallback.
-- `SURAKSHA_ADMIN_PASSCODE` *(optional)*: Optional environment passcode gate for claiming the initial System Administrator account.
-- `SMS_PROVIDER` (`twilio`), `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`, `WHATSAPP_*` *(optional)*: Server-side credentials for live SMS/WhatsApp dispatch alerts. When absent, SURAKSHA reports `"Notification service not connected"`.
-- `SURAKSHA_DB_PATH` *(optional)*: Override SQLite database path (defaults to `data/suraksha.db`).
+SURAKSHA is designed around that healthcare-first perspective. It brings essential emergency information and response workflows into one platform, helping users move from scattered information towards more organised decision-making.
+
+> **Our approach:** Disaster response should not stop at monitoring an incident. It should help connect people, medical needs, resources and response teams.
+
+## Explore the platform
+
+SURAKSHA is organised into four core modules, supported by an offline-resilience layer.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 01 / CAREGRAPH
+**Healthcare Resource Intelligence**
+
+A healthcare-focused view of hospitals, emergency facilities and essential medical resources. It helps users identify relevant facilities and understand reported access disruptions, including roadblocks.
+
+</td>
+<td width="50%" valign="top">
+
+### 02 / CARECLOCK
+**Medical Prioritisation**
+
+Designed for time-sensitive medical needs. It helps organise critical cases and highlight response priorities so urgent requirements are easier to recognise and coordinate.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 03 / RESCUETRACK
+**Rescue & Route Coordination**
+
+Map-based situational awareness for emergency locations and response activities. It supports route planning and displays reported roadblocks that may affect movement.
+
+</td>
+<td width="50%" valign="top">
+
+### 04 / FAMILYLINK
+**Family Safety & Connectivity**
+
+Aims to support family coordination and information sharing during emergencies, with privacy-conscious handling of sensitive information.
+
+</td>
+</tr>
+</table>
+
+### The supporting layer — SURAKSHA-MESH
+
+**Offline-support and communication resilience**
+
+A supporting layer intended to help the platform remain useful when connectivity is weak or unreliable. It is designed as an extension to the four core modules, not as a separate response module.
 
 ---
 
-## Persistence & Deployment Notes
+## How the pieces work together
 
-- **Database**: Node built-in `node:sqlite` (`DatabaseSync`) with WAL mode (`data/suraksha.db`). System Administrators can export a WAL-checkpointed `.db` backup anytime from **Governance & Backup** (`/api/admin/backup`).
-- **Ephemeral Hosting Warning**: Free ephemeral container hosts wipe local filesystems on redeploy. Attach a persistent volume pointing to `SURAKSHA_DB_PATH` or schedule regular `.db` exports in production.
-- **PWA & Offline Mode**: Built with `vite-plugin-pwa` (Workbox `NetworkFirst` caching for GET APIs and app shell). Citizen rescue requests submitted offline queue in IndexedDB and sync automatically when online.
+```mermaid
+flowchart TD
+    A["Emergency / Disaster Situation"] --> B["SURAKSHA Platform"]
+    B --> C["CAREGRAPH<br/>Healthcare resources"]
+    B --> D["CARECLOCK<br/>Medical priorities"]
+    B --> E["RESCUETRACK<br/>Rescue & route coordination"]
+    B --> F["FAMILYLINK<br/>Family coordination"]
+    G["SURAKSHA-MESH<br/>Offline-support layer"] -. "Resilience support" .-> B
+    C --> H["More informed coordination"]
+    D --> H
+    E --> H
+    F --> H
+```
 
----
+The modules address different parts of the emergency-response journey while contributing to one connected workflow. The goal is to make relevant information easier to access and act upon — not to replace trained emergency personnel or official response systems.
 
-## Local Verification
+## What makes SURAKSHA different?
+
+- **Healthcare-first by design:** Medical needs and access to healthcare resources are central to the experience.
+- **Connected response workflows:** Healthcare intelligence, medical prioritisation, rescue coordination and family connectivity are brought together.
+- **Location-aware context:** Maps and reported roadblocks help users understand potential access and movement constraints.
+- **Resilience as a design consideration:** SURAKSHA-MESH recognises that connectivity can become unreliable during emergencies.
+- **A practical coordination focus:** The platform is designed to support clearer information flow and better-informed decisions.
+
+## Technology behind the platform
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, TypeScript, Vite, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Data storage | SQLite, Supabase (PostgreSQL) |
+| Maps & location | Google Maps Platform |
+| Weather integration | Open-Meteo API |
+| Communication | REST APIs |
+| Development | Git, GitHub |
+
+## Application structure
+
+```text
+SURAKSHA
+│
+├── Frontend
+│   ├── Dashboard and navigation
+│   ├── CareGraph
+│   ├── CareClock
+│   ├── RescueTrack
+│   └── FamilyLink
+│
+├── Backend
+│   ├── Express server
+│   └── REST API endpoints
+│
+├── Data layer
+│   ├── SQLite
+│   └── Supabase / PostgreSQL
+│
+└── Integrations
+    ├── Google Maps Platform
+    └── Open-Meteo API
+```
+
+*This is a conceptual overview of the application layers; exact folders and filenames may differ in the repository.*
+
+## Getting started
+
+### Prerequisites
+
+- Node.js and npm
+- Git
+- Access to the external services configured by your project (where applicable)
+
+### Run locally
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/divyansh805/Suraksha-final-project.git
+
+# 2. Move into the project directory
+cd Suraksha-final-project
+
+# 3. Install dependencies
 npm install
-npm run lint
-npm run build
+
+# 4. Configure the environment
+# Add the API keys and service settings required by your local setup.
+# Use the project's existing environment-variable names.
+# Never commit real credentials or secret keys.
+
+# 5. Start the development server
 npm run dev
 ```
+
+If the repository uses separate frontend and backend packages, install dependencies and start each service from its respective directory using the scripts defined in that package's `package.json`.
+
+## Configuration & security
+
+SURAKSHA may rely on external services and environment-specific configuration. Before running it locally, configure the required keys and connection details using the variable names expected by the codebase.
+
+- Keep API keys and database credentials out of source control.
+- Never expose a Supabase `service_role` key in browser-side code.
+- Apply appropriate database access policies and validate permissions on protected operations.
+- Treat personal and emergency-related information as sensitive.
+- Do not interpret missing or unavailable information as confirmation that a resource or route is safe or available.
+
+## Important information about emergency data
+
+SURAKSHA is a coordination and decision-support prototype. Information shown by the platform should be interpreted according to its source and verification status.
+
+- Live, verified information should be distinguished from staff-reported, reference, demo or simulated records.
+- Unverified information should not be presented as confirmed fact.
+- An unknown status should remain unknown — it should not be silently treated as safe, available or clear.
+- Route suggestions and facility information should be independently verified before operational use.
+- The platform does not replace emergency services, official disaster-management authorities, medical professionals or trained dispatch teams.
+
+**In a real emergency, contact the appropriate local emergency services and follow official instructions.**
+
+## Project vision
+
+We envision a response ecosystem where medical needs are not lost in the noise of a crisis, where responders can understand the situation with better context, and where families have a way to stay connected.
+
+SURAKSHA brings that vision into a single, healthcare-first platform — built around the belief that technology should make emergency coordination more human, informed and resilient.
+
+---
+
+<div align="center">
+
+### SURAKSHA — Care Beyond Crisis
+
+**Connecting care. Coordinating response. Supporting lives.**
+
+Made with purpose.
+
+</div>
