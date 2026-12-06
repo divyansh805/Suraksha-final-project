@@ -1,0 +1,140 @@
+/* From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/fuzzy-robin-67
+   MIT License, Copyright (c) gharsh11032000 (Harsh Gupta)
+   Adapted to SURAKSHA — Care Beyond Crisis design tokens (scoped class names).
+*/
+
+.suraksha-ws-card-wrap {
+  position: relative;
+  padding: 6px;
+  height: 100%;
+}
+
+.suraksha-ws-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #dbe5ee;
+  padding: 1.35rem;
+  box-shadow: 0 6px 18px rgba(16, 42, 67, 0.07);
+  z-index: 2;
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s ease,
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.32s ease;
+}
+
+html.dark .suraksha-ws-card {
+  background: #102a43;
+  border-color: #234b6e;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+/* Layered rotated backdrop pseudo-elements adapted from fuzzy-robin-67 */
+.suraksha-ws-card-wrap::before,
+.suraksha-ws-card-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 16px;
+  pointer-events: none;
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.suraksha-ws-card-wrap::before {
+  background: linear-gradient(135deg, rgba(8, 126, 139, 0.16) 0%, rgba(16, 42, 67, 0.1) 100%);
+  border: 1px solid rgba(8, 126, 139, 0.22);
+  transform: rotate(-2deg) scale(0.98);
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.suraksha-ws-card-wrap::after {
+  background: linear-gradient(135deg, rgba(18, 166, 160, 0.22) 0%, rgba(8, 126, 139, 0.16) 100%);
+  border: 1px solid rgba(18, 166, 160, 0.3);
+  transform: rotate(2deg) scale(0.98);
+  z-index: 1;
+  opacity: 0.55;
+}
+
+.suraksha-ws-card-wrap:hover .suraksha-ws-card,
+.suraksha-ws-card-wrap:focus-within .suraksha-ws-card,
+.suraksha-ws-card-wrap--active .suraksha-ws-card {
+  transform: translateY(-5px);
+  border-color: #087e8b;
+  box-shadow: 0 14px 30px rgba(8, 126, 139, 0.18);
+}
+
+.suraksha-ws-card-wrap--active .suraksha-ws-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f9fa 100%);
+}
+
+html.dark .suraksha-ws-card-wrap--active .suraksha-ws-card {
+  background: linear-gradient(180deg, #12314d 0%, #102a43 100%);
+  border-color: #12a6a0;
+}
+
+.suraksha-ws-card-wrap:hover::before,
+.suraksha-ws-card-wrap:focus-within::before,
+.suraksha-ws-card-wrap--active::before {
+  transform: rotate(-4.5deg) translate(-3px, 3px);
+  opacity: 0.95;
+}
+
+.suraksha-ws-card-wrap:hover::after,
+.suraksha-ws-card-wrap:focus-within::after,
+.suraksha-ws-card-wrap--active::after {
+  transform: rotate(4.5deg) translate(3px, 3px);
+  opacity: 0.9;
+}
+
+.suraksha-ws-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff7f8;
+  color: #087e8b;
+  border: 1px solid rgba(8, 126, 139, 0.22);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+html.dark .suraksha-ws-icon {
+  background: #0d2134;
+  color: #12a6a0;
+  border-color: #234b6e;
+}
+
+.suraksha-ws-card-wrap:hover .suraksha-ws-icon,
+.suraksha-ws-card-wrap--active .suraksha-ws-icon {
+  background: #087e8b;
+  color: #ffffff;
+  border-color: #087e8b;
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suraksha-ws-card,
+  .suraksha-ws-card-wrap::before,
+  .suraksha-ws-card-wrap::after,
+  .suraksha-ws-icon {
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .suraksha-ws-card-wrap:hover .suraksha-ws-card,
+  .suraksha-ws-card-wrap:focus-within .suraksha-ws-card,
+  .suraksha-ws-card-wrap--active .suraksha-ws-card,
+  .suraksha-ws-card-wrap:hover::before,
+  .suraksha-ws-card-wrap:hover::after {
+    transform: none;
+  }
+}

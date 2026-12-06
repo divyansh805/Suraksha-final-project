@@ -1,0 +1,905 @@
+# SURAKSHA — CARE BEYOND CRISIS
+## FINAL NATIONAL-LEVEL PRODUCT IMPLEMENTATION PROMPT
+
+Act as a senior full-stack engineer, disaster-management product architect, healthcare systems designer and UX specialist.
+
+Your task is to transform the existing SURAKSHA project into a practical, India-wide disaster response and healthcare continuity platform that real citizens, hospital emergency in-charges, district coordinators and field responders can understand and use.
+
+This is NOT a Nepal-specific project, NOT a static data dashboard and NOT merely a disaster map.
+
+The platform must work for disaster incidents anywhere in India. A user should be able to select a location, identify nearby infrastructure, understand what is affected or unknown, submit a request and coordinate a verified response.
+
+IMPORTANT: Inspect the entire existing codebase before making changes. Preserve and improve working features, backend services, SQLite database, existing authentication architecture, four modules and useful components. Do not unnecessarily rewrite the project or remove working functionality.
+
+---
+
+# 1. PRODUCT IDENTITY AND CORE PURPOSE
+
+Product name: SURAKSHA — Care Beyond Crisis.
+
+Core purpose:
+
+When a disaster happens, the problem is not limited to physical damage. Hospitals may lose electricity, oxygen deliveries may be interrupted, roads may become inaccessible, ambulances may be delayed and patients may miss critical treatment.
+
+SURAKSHA connects disaster information with healthcare continuity and coordinated response.
+
+Build around four flagship modules ONLY:
+
+1. CareGraph — Healthcare Dependency Intelligence
+2. CareClock — Prevent Treatment Interruptions
+3. RescueTrack — Citizen-Visible Rescue and Medical Resource Tracking
+4. FamilyLink — Verified Family Reunification
+
+Suraksha-Mesh remains a supporting offline-resilience capability, not a fifth flagship module.
+
+Do not add unnecessary modules, AI chatbots or generic dashboards.
+
+# 2. LOCATION-FIRST NATIONAL EXPERIENCE
+
+The first important user action should be:
+
+"Where has the disaster occurred?"
+
+Create a clean, prominent incident-location selection screen.
+
+Users must be able to:
+
+- Search any Indian city, district, state, village, PIN code or landmark.
+- Use current location after granting browser permission.
+- Select a location directly on the map.
+- Adjust the selected map pin.
+- Select disaster type: Flood, Cyclone, Earthquake, Landslide, Heatwave, Drought, Industrial Emergency or Other.
+- Select an analysis radius: 5 km, 10 km, 25 km or 50 km.
+- Click "Analyse This Location".
+
+Save the incident's selected coordinates, location name, state/district when available, disaster type, radius and timestamp.
+
+Do not hardcode Nepal, Kathmandu or a single district.
+
+Test the national location workflow with different regions of India, including Odisha, Uttarakhand, Assam, Tamil Nadu, Maharashtra, Gujarat, Jammu & Kashmir and Andaman & Nicobar Islands.
+
+The user should not need to understand technical geographic datasets.
+
+# 3. REAL GOOGLE MAPS INTEGRATION
+
+Use the existing Google Maps API key already available to the project.
+
+Do not ask the user to paste the secret key into source code.
+
+Configure the key through environment variables, such as VITE_GOOGLE_MAPS_API_KEY, and document the required Google Cloud APIs and domain restrictions.
+
+Implement the actual Google Maps JavaScript API, not a decorative SVG map or a fake map.
+
+Use Google Places API (New) for location search and nearby place discovery where configured.
+
+Map must support:
+
+- Search and autocomplete.
+- Map pin selection.
+- Zoom and pan.
+- Nearby hospital discovery.
+- Relevant infrastructure markers.
+- Marker click interactions.
+- Side panels with location details.
+- Map layer controls.
+- Directions links and supported routing.
+- Loading, error and retry states.
+
+Show relevant layers:
+
+- Hospitals and healthcare facilities.
+- Blood banks, where available.
+- Ambulance and registered response units.
+- Verified shelters.
+- Medical and oxygen suppliers, where connected.
+- Roads, bridges and important transport links.
+- Official warnings and hazard boundaries, where available.
+- Reported incidents and citizen requests.
+- CareGraph healthcare dependencies.
+
+Every marker should have a meaningful category and visual status.
+
+When a user clicks a hospital, show:
+
+- Hospital name.
+- Address.
+- Distance from the selected incident.
+- Contact information, if available.
+- Source of information.
+- Last updated time.
+- Verification status.
+- Operational status only if confirmed by an authorised source.
+- Reported access or supply disruption, if available.
+
+CRITICAL:
+
+Google Maps hospital listings do not establish available beds, oxygen, operational status, damage or patient acceptance.
+
+Never display these as verified unless an authorised, sufficiently recent source confirms them.
+
+A hospital inside a hazard polygon must not automatically be labelled damaged.
+
+Clearly distinguish:
+- Official warning area.
+- Observed hazard extent.
+- Reported affected area.
+- Confirmed damage.
+- Unknown status.
+
+A displayed route is not automatically safe. Road closure and field verification information must be shown separately.
+
+# 4. REAL INDIA-WIDE DATA ARCHITECTURE
+
+Remove Nepal-specific data assumptions, Nepal-only datasets and Nepal-specific default location flows from the application.
+
+Build a backend source-adapter architecture for national and state-level information.
+
+Potential official sources to investigate and integrate where permitted:
+
+- NDMA SACHET.
+- IMD official weather and warning services.
+- Central Water Commission flood information.
+- ISRO Bhuvan geospatial information.
+- Relevant State Disaster Management Authorities.
+- Authorised government health facility registries.
+- Authorised hospital and emergency-response updates.
+
+Do not invent API endpoints or pretend that a public website automatically provides an accessible API.
+
+For each connected source, maintain:
+
+- Source name.
+- Publisher.
+- Source URL.
+- Data category.
+- Geographic coverage.
+- Retrieval timestamp.
+- Observation/update timestamp, if provided.
+- Freshness status.
+- Attribution/licence information.
+- Connection/error status.
+
+Use clear source labels:
+
+- Verified.
+- Reported.
+- Estimated.
+- Unverified.
+- Unknown.
+- Stale.
+- Not connected.
+
+Show the last known good information if a source becomes unavailable, along with its original timestamp and a stale warning.
+
+Do not silently replace missing live information with fabricated demo data.
+
+Respect the licensing, attribution and caching rules of Google Maps and all external data providers.
+
+Keep national source adapters separate from operational records maintained by authorised users.
+
+Operational data such as hospital beds, oxygen stock, ambulance availability, patient-care deadlines and actual facility dependencies must come from authorised hospital/agency updates or clearly identified reports.
+
+Keep the existing SQLite database and improve its schema rather than throwing away working records.
+
+# 5. DESIGN FOR REAL USERS — NOT JUST DEVELOPERS
+
+Build the product around two primary operational users:
+
+A. District Emergency Coordinator.
+
+B. Hospital Emergency In-charge.
+
+Citizens and responders should also have simple, focused workflows.
+
+Do not show every technical metric to every user.
+
+Role-specific screens should answer practical questions:
+
+- What is happening near my incident?
+- Which facilities may be affected?
+- Which requests need action first?
+- Which patients may face treatment interruption?
+- Which response unit has been assigned?
+- What needs verification?
+
+Use plain language, not unexplained technical terminology.
+
+Provide Hindi and English language switching from the main interface.
+
+Keep the architecture translation-ready for regional Indian languages such as Odia, Bengali, Tamil, Telugu, Marathi and Assamese.
+
+Do not machine-translate critical medical or emergency instructions without appropriate review.
+
+# 6. CITIZEN REQUEST — COMPLETE IN APPROXIMATELY 30 SECONDS
+
+Create a mobile-first citizen assistance form.
+
+Use large buttons, clear labels, minimal fields and a simple layout.
+
+The citizen should be able to submit a request in a few simple steps:
+
+1. What help is needed?
+   - Medical emergency.
+   - Rescue assistance.
+   - Ambulance assistance.
+   - Medicine or oxygen assistance.
+   - Other emergency.
+
+2. Where are you?
+   - One-tap GPS.
+   - Manual location search.
+   - Map pin selection.
+
+3. How many people need help?
+
+4. Optional short description.
+
+5. Contact number or an appropriate safe callback method.
+
+Add an optional photo only where useful and safe.
+
+Show a clear emergency warning:
+
+"For immediate life-threatening emergencies, contact the official emergency services. SURAKSHA supports coordination and does not replace emergency services."
+
+After submission:
+
+- Generate a unique request ID.
+- Show submission confirmation.
+- Show current status.
+- Display the last update time.
+- Provide a way to check the request later.
+
+Avoid forcing citizens to create an account before submitting an urgent request where the workflow can safely support guest submission.
+
+Add duplicate detection, rate limiting, spam flags and basic abuse protection.
+
+Do not automatically reject a duplicate-looking emergency. Allow authorised coordinators to review possible duplicates.
+
+# 7. CAREGRAPH — HEALTHCARE DEPENDENCY INTELLIGENCE
+
+CareGraph must be understandable and useful, not just a technical network diagram.
+
+Its main question:
+
+"What could fail next because of this disaster?"
+
+Example:
+
+Flood → Reported road closure → Oxygen delivery route → Hospital oxygen supply → Critical treatment service.
+
+Build a map-linked dependency intelligence experience.
+
+Show actual registered dependencies between:
+
+- Hospitals.
+- Oxygen suppliers.
+- Medicine suppliers.
+- Electricity sources.
+- Transport corridors.
+- Medical equipment.
+- Specialist services.
+- Other authorised healthcare infrastructure.
+
+Each dependency must have:
+
+- Source and destination.
+- Dependency type.
+- Verification status.
+- Evidence or reporting source.
+- Last updated time.
+- Potential downstream impact.
+- Responsible authority, where available.
+
+Highlight:
+
+- Confirmed disruptions.
+- Reported disruptions.
+- Potential exposure.
+- Unknown dependencies.
+- Unverified connections.
+
+Example interface:
+
+"Potential oxygen delivery disruption"
+
+"Hospital A depends on Supplier B through Road C. Road C has a reported closure. Verify whether the hospital's oxygen supply is affected."
+
+Actions:
+
+- Request hospital verification.
+- Contact responsible coordinator.
+- Review alternative supply.
+- Record field update.
+- Mark resolved after verification.
+
+Never invent dependency links or claim a patient is affected without evidence.
+
+Graph analytics can identify downstream dependencies. Advanced GNN-based prediction is a future capability unless properly implemented, trained and validated.
+
+# 8. CARECLOCK — AT-RISK TREATMENT ALERTS
+
+This is one of the most important differentiating capabilities.
+
+CareClock should help prevent treatment interruptions during disasters.
+
+Track clinician-authorised care requirements such as:
+
+- Dialysis appointments.
+- Oxygen-dependent care.
+- Essential medication continuity.
+- Prenatal care appointments.
+- Critical follow-up visits.
+- Other clinician-defined time-sensitive care.
+
+Allow authorised healthcare staff to record:
+
+- Pseudonymous patient/case identifier.
+- Required treatment or care category.
+- Clinician-approved deadline.
+- Responsible facility.
+- Care continuity status.
+- Last verified update.
+
+Create simple queues:
+
+- Needs Review.
+- Due Soon.
+- At Risk.
+- Action Required.
+- In Progress.
+- Resolved.
+
+AT-RISK ALERT LOGIC:
+
+Combine relevant verified information:
+
+- A reported or confirmed road disruption.
+- A hospital or supplier's registered dependency.
+- A clinician-approved care deadline.
+- A verified or reported service disruption.
+
+If the available evidence indicates a potential interruption, raise an alert for human review.
+
+Example:
+
+"Potential treatment interruption: A dialysis appointment is due within the next 12 hours. The registered hospital access route has a reported disruption. Verification required."
+
+Every alert must explain:
+- Why it was generated.
+- Which records were used.
+- Their source and timestamps.
+- What is known.
+- What remains uncertain.
+- Which person or team must review it.
+
+Never diagnose, prescribe, autonomously change treatment priority or make final clinical decisions.
+
+Clinical decisions remain with authorised healthcare professionals.
+
+# 9. TOP 10 PRIORITY ACTION LIST
+
+Do not overwhelm district coordinators with a giant dashboard.
+
+Create a prominent "Top 10 — Needs Attention" list.
+
+Prioritise cases based on transparent, configurable operational rules, such as:
+
+- Clinician-approved urgency.
+- Time remaining before a care deadline.
+- Verified road/service disruption.
+- Number of people requesting assistance.
+- Request age.
+- Verification status.
+- Availability of a suitable response resource.
+
+Show the reason behind every priority.
+
+Example:
+
+1. Treatment continuity verification — Hospital A.
+2. Medical assistance request — Incident Area B.
+3. Reported oxygen delivery disruption — Facility C.
+
+Do not use an unexplained AI score as the sole decision-maker.
+
+Allow authorised coordinators to review, reorder and acknowledge items.
+
+# 10. ALERT-TO-ACTION WORKFLOW
+
+Every actionable alert should have a clear next step.
+
+Example:
+
+Alert → Open details → Verify information → Create/associate response request → Assign registered unit → Dispatch approval → Track progress → Close with outcome.
+
+Provide direct actions:
+
+- Create rescue request.
+- Assign response unit.
+- Contact facility.
+- Request field verification.
+- Record update.
+- Escalate to authorised coordinator.
+
+Dispatch must always require authorised human confirmation.
+
+Never automatically dispatch emergency resources based solely on an AI-generated alert.
+
+Maintain an audit log of important actions and status changes.
+
+# 11. RESCUETRACK — RESPONSE AND RESOURCE TRACKING
+
+Create a simple citizen-visible request tracking experience and an operational coordinator workspace.
+
+Citizen statuses:
+
+- Submitted.
+- Received.
+- Under Verification.
+- Verified.
+- Unit Assigned.
+- Unit Dispatched.
+- Unit On The Way.
+- Assistance Completed.
+- Closed.
+
+Coordinator workflow:
+
+- Review new requests.
+- Verify the information.
+- Identify registered available units.
+- Assign a unit.
+- Confirm dispatch.
+- Monitor progress.
+- Record completion.
+
+Show response-unit location only when supplied by an authorised device or service.
+
+Show ETA only when supported by a valid routing calculation and reliable current location.
+
+If live location is unavailable, show:
+
+"Last verified location" and its timestamp.
+
+Do not fabricate live tracking or availability.
+
+# 12. ROUTE AND SAFE REACHABLE HOSPITAL
+
+Use configured Google Maps routing capabilities where available.
+
+For an incident or medical request, show:
+
+- Nearby healthcare facilities.
+- Distance.
+- Suggested route.
+- Estimated travel time where available.
+- Known road closures.
+- Reported road disruptions.
+- Field-verification status.
+
+A hospital should be described as "verified operational" or "available" only when supported by current authorised operational information.
+
+Create separate statuses:
+
+- Nearby facility found.
+- Operational status verified.
+- Operational status unknown.
+- Access route reported disrupted.
+- Access route field-verified.
+- Not currently reachable based on verified information.
+
+When operational and route data are insufficient, say:
+
+"Nearby hospital identified, but current operational status or route safety could not be verified."
+
+Never automatically call a hospital safe or reachable just because Google Maps displays a route.
+
+# 13. FAMILYLINK — VERIFIED FAMILY REUNIFICATION
+
+Keep the existing FamilyLink purpose.
+
+Support:
+
+- Missing-person reports.
+- Authorised rescued-person records.
+- Candidate matching.
+- Human identity verification.
+- Consent-based family updates.
+
+Provide secure status updates without publicly displaying sensitive identities, phone numbers or medical details.
+
+Matching must not be treated as confirmed identity.
+
+Only authorised humans can confirm reunification.
+
+# 14. OFFLINE-FIRST REQUEST CAPABILITY
+
+Implement a practical offline-resilience layer.
+
+When the network is unavailable:
+
+- Allow a citizen to complete and save a request locally.
+- Store it safely in IndexedDB.
+- Show "Saved on this device — waiting for internet".
+- Give the request a local pending identifier.
+- Queue it for transmission.
+- Automatically sync when connectivity returns.
+- Prevent duplicate submissions during retries.
+- Show sync success or failure.
+
+Implement PWA/service-worker support where appropriate.
+
+Important:
+
+Offline request storage does not guarantee immediate delivery to authorities.
+
+Clearly communicate that a request remains on the device until connectivity is restored.
+
+Never display "Submitted to authorities" before the backend acknowledges it.
+
+Keep Suraksha-Mesh as a future/conditional store-and-forward resilience layer. Do not claim guaranteed peer-to-peer delivery or internet replacement.
+
+Core workflows should remain usable even if AI or Google Maps APIs are unavailable.
+
+Provide manual location entry and previously saved information as fallbacks.
+
+# 15. CITIZEN SMS / WHATSAPP STATUS UPDATES
+
+Create a notification service architecture.
+
+Support configurable providers for:
+
+- SMS notifications.
+- WhatsApp Business notifications.
+
+Send status updates for important changes, such as:
+
+- Request received.
+- Request verified.
+- Response unit assigned.
+- Unit dispatched.
+- Assistance completed.
+
+Use approved templates, appropriate consent and provider-authorised credentials.
+
+Do not hardcode API secrets.
+
+Do not pretend a notification was sent if no provider is connected.
+
+If a provider is not configured, display:
+
+"Notification service not connected."
+
+The request tracking page must still work without SMS or WhatsApp.
+
+# 16. REAL STAFF AUTHENTICATION AND ROLE SECURITY
+
+Improve authentication so that staff have individual accounts.
+
+Roles may include:
+
+- Citizen.
+- Hospital Staff.
+- Hospital Emergency In-charge.
+- District Coordinator.
+- Field Responder.
+- System Administrator.
+
+Enforce authorisation on the backend, not only in frontend navigation.
+
+Never trust a role supplied by a browser request.
+
+Verify authenticated identity and permissions on the server for every protected operation.
+
+Add:
+
+- Secure password/session handling.
+- Role-based access.
+- Audit logs.
+- Account activation or authorised staff onboarding.
+- Session expiry.
+- Appropriate protection for sensitive records.
+
+Use secure password hashing and follow safe authentication practices.
+
+Do not expose patient records to citizens or unauthorised staff.
+
+# 17. HOSPITAL CSV / EXCEL IMPORT
+
+Allow authorised hospital administrators to import facility and resource information through CSV or Excel.
+
+Support an import preview before saving.
+
+Validate:
+
+- Required fields.
+- Duplicate facility records.
+- Invalid phone numbers.
+- Invalid coordinates.
+- Missing or inconsistent values.
+- Resource quantities and units.
+
+Show:
+
+- Records ready to import.
+- Records requiring correction.
+- Duplicate records.
+- Failed records.
+- Import summary.
+
+Maintain source, uploader, import time and verification status.
+
+Imported operational quantities must not automatically become verified live availability.
+
+Allow authorised staff to update and verify imported information.
+
+# 18. SHIFT HANDOVER REPORT — ONE-PAGE PDF
+
+Build a practical shift handover report for hospital and district coordinators.
+
+Generate a clean one-page PDF containing:
+
+- Incident name and location.
+- Disaster type.
+- Report generation time.
+- Current verified situation.
+- Top 10 pending priority actions.
+- At-risk treatment alerts.
+- Open rescue requests.
+- Assigned and dispatched units.
+- Reported disruptions.
+- Facilities requiring verification.
+- Unresolved FamilyLink cases in an appropriately privacy-restricted summary.
+- Important decisions and action history.
+- Incoming team's next steps.
+
+Include source timestamps and verification labels.
+
+Never include unnecessary personally identifiable patient information.
+
+The report should be readable when printed or shared with the next authorised team.
+
+# 19. TRAINING / SIMULATION MODE
+
+Create a clearly separated training mode for staff.
+
+Provide synthetic disaster scenarios such as:
+
+- Flood affecting a transport corridor.
+- Cyclone disrupting electricity and hospital services.
+- Earthquake affecting multiple facilities.
+- Heatwave increasing medical assistance demand.
+
+Allow staff to practise:
+
+- Reviewing CareGraph dependencies.
+- Responding to CareClock alerts.
+- Prioritising the Top 10 list.
+- Assigning response units.
+- Updating request statuses.
+- Creating a shift handover report.
+
+Every simulated record must carry a visible "SIMULATION — NOT LIVE DATA" label.
+
+Training data must never mix with live operational records.
+
+# 20. EMERGENCY HELPLINES AND HUMAN DECISION-MAKING
+
+Provide a visible emergency help section.
+
+Include verified official emergency contact information for:
+
+- 112 emergency response.
+- 108 ambulance services where applicable.
+- Relevant official NDMA / State Disaster Management Authority contacts.
+
+Helpline information must be checked against authoritative sources and configurable by state.
+
+Do not invent contact numbers.
+
+Clearly state:
+
+"SURAKSHA supports disaster coordination. It does not replace emergency services, hospitals, government authorities or official emergency helplines."
+
+Use this principle throughout the application:
+
+"Technology assists. Authorised humans make final decisions."
+
+# 21. RELIABILITY AND BACKUP
+
+The application must not become unusable when an external API fails.
+
+Implement:
+
+- API timeout handling.
+- Retry with sensible backoff.
+- Last-good-data display with stale labels.
+- Clear source connection status.
+- Graceful error states.
+- Manual fallback workflows.
+- Database backups.
+- Persistent storage configuration.
+- Basic uptime monitoring.
+- Server health endpoint.
+- Error logging.
+- Recovery instructions.
+
+AI failure must not break citizen request submission, response tracking or core workflows.
+
+Google Maps failure must not prevent manual location selection or request creation.
+
+Do not claim uptime, backup completion or monitoring success unless actually configured and tested.
+
+Document the limitations of free hosting and ensure persistent database storage is configured appropriately.
+
+# 22. UI / UX DESIGN REQUIREMENTS
+
+Build a professional, polished, map-led interface.
+
+Visual direction:
+
+- Professional navy and teal palette.
+- Clean white/light surfaces.
+- Balanced spacing.
+- Moderate, readable typography.
+- Clear status colours.
+- Responsive mobile-first layouts.
+- Subtle, purposeful animations.
+- Lucide icons.
+- Consistent cards and side panels.
+
+Typography guidance:
+
+- Body text: 14–15px.
+- Labels: 13–14px.
+- Supporting text: 12–13px.
+- Section headings: 21–25px.
+- Main headings: 30–36px.
+
+Avoid oversized text, crowded tables, decorative charts and excessive dashboard metrics.
+
+The primary experience should be:
+
+1. Select incident location.
+2. View actual map and nearby facilities.
+3. Understand what is affected, reported or unknown.
+4. See the most urgent actions.
+5. Take an authorised action.
+6. Track the result.
+
+Make all four modules visually consistent and connected to the selected incident location.
+
+# 23. SECURITY, PRIVACY AND DATA TRUST
+
+Implement appropriate safeguards:
+
+- Role-based access.
+- Consent-based handling.
+- Minimum necessary personal data.
+- Secure authentication.
+- Audit trails.
+- Rate limiting.
+- Duplicate detection.
+- Spam flagging.
+- Secure storage.
+- Retention and deletion policies.
+- Appropriate encryption.
+- Protection of patient and family information.
+
+Follow applicable Indian data-protection and healthcare privacy requirements.
+
+Do not expose sensitive personal information on public maps.
+
+Do not use real patient data in training scenarios.
+
+# 24. IMPLEMENTATION PRIORITIES
+
+Do not attempt to fake every integration just to make the application look complete.
+
+Implement in this order:
+
+PRIORITY 1 — Core usable product:
+- Remove Nepal-specific user flows and data assumptions.
+- India-wide location search.
+- Actual Google Maps integration.
+- Nearby hospital discovery.
+- Clear hospital verification and data-source status.
+- Citizen 30-second assistance form.
+- Persistent backend request creation.
+- RescueTrack coordinator workflow.
+- Top 10 priority action list.
+- Basic role-based access.
+
+PRIORITY 2 — Healthcare intelligence:
+- CareGraph dependency visualisation and map linking.
+- CareClock clinician-authorised records.
+- At-Risk Treatment Alerts.
+- Alert-to-action workflow.
+- Facility and resource CSV/Excel import.
+
+PRIORITY 3 — Operational readiness:
+- Offline request queue and sync.
+- SMS/WhatsApp provider architecture.
+- Route and ETA with appropriate verification.
+- FamilyLink secure workflow.
+- One-page shift handover PDF.
+- Hindi/English language support.
+
+PRIORITY 4 — Resilience and adoption:
+- Training/simulation mode.
+- Uptime monitoring.
+- Backup and recovery.
+- Regional language expansion.
+- Pilot onboarding and documentation.
+
+If a feature depends on unavailable credentials, official APIs, provider approval or authorised operational data, implement its integration boundary and a clear "Not connected" state. Do not fabricate successful operation.
+
+# 25. TESTING AND ACCEPTANCE CRITERIA
+
+Test the complete application, not just individual components.
+
+Verify:
+
+1. Users can select locations across different Indian states.
+2. Google Maps actually renders with the configured API key.
+3. Nearby hospitals appear from Google Places where available.
+4. A Google Places result is never mistaken for verified operational capacity.
+5. Citizen requests are saved in the backend.
+6. Offline requests remain pending and sync without duplicates when connectivity returns.
+7. Staff roles are checked by the backend.
+8. CareGraph shows explainable, evidence-backed dependencies.
+9. CareClock alerts require clinician-defined deadlines and human review.
+10. Top 10 items show understandable priority reasons.
+11. RescueTrack status changes are persisted and audited.
+12. Route safety is not inferred from map directions alone.
+13. FamilyLink identity matching requires human verification.
+14. CSV/Excel import validates records.
+15. Shift handover PDF contains the correct authorised operational summary.
+16. API failures show clear fallback and stale-data states.
+17. Training records never mix with live records.
+18. Mobile screens remain easy to use.
+19. No Nepal-specific defaults or hardcoded Nepal-only datasets remain.
+20. No fake live GPS, fake hospital capacity, fake official alerts, fake integrations or fabricated statistics appear.
+
+# 26. FINAL DEVELOPMENT INSTRUCTIONS
+
+Before coding:
+
+- Inspect the complete project.
+- Identify existing working functionality.
+- Identify Nepal-specific code and data assumptions.
+- Identify existing database tables, backend APIs, authentication and environment variables.
+- Prepare a concise implementation plan.
+
+Then implement the changes in the actual codebase.
+
+Do not only return recommendations, screenshots or mockups.
+
+Do not replace real functionality with static sample arrays.
+
+Do not delete working backend functionality unnecessarily.
+
+Keep code modular, type-safe and maintainable.
+
+After implementation:
+
+- Run the production build.
+- Run available tests.
+- Fix TypeScript and runtime errors.
+- Verify all critical user flows.
+- Update .env.example without exposing secrets.
+- Update README with setup instructions, required Google APIs, source configuration, deployment, database persistence, backup and integration limitations.
+
+Finally, provide a concise implementation report listing:
+
+1. Features actually implemented.
+2. Features partially implemented.
+3. External APIs requiring credentials or approval.
+4. Database changes.
+5. Build/test results.
+6. Remaining limitations.
+
+The final product must feel like a real national disaster-response coordination tool—not a static hackathon dashboard.
+
+**The ultimate goal: Help citizens request assistance quickly, help coordinators act on the most urgent needs, and help hospitals prevent avoidable interruptions to critical healthcare.**

@@ -1,0 +1,6 @@
+{
+  "name": "SURAKSHA — Care Beyond Crisis",
+  "description": "Healthcare-first disaster response and coordination ecosystem connecting dependency mapping, treatment continuity, verified dispatch, and family reunification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

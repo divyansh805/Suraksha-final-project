@@ -1,0 +1,276 @@
+/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/bitter-eagle-34
+   MIT License, Copyright (c) Smit-Prajapati, Smit-Prajapati (Smit Prajapati), vinodjangid07 (Vinod Jangid)
+   Scoped with suraksha-socials- prefix and two-stage IntersectionObserver + hover choreography.
+*/
+
+.suraksha-socials-card {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  background: linear-gradient(135deg, #0e2740 0%, #173b57 52%, #087e8b 100%);
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: rgba(16, 42, 67, 0.24) 0px 10px 24px -6px;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+}
+
+.suraksha-socials-background {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 107%, #12a6a0 0%, #087e8b 32%, #173b57 68%, #102a43 100%);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.suraksha-socials-logo {
+  position: absolute;
+  right: 50%;
+  top: 50%;
+  transform: translate(50%, -50%);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+  z-index: 5;
+  pointer-events: none;
+  transition:
+    top 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    right 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease;
+}
+
+.suraksha-socials-box {
+  position: absolute;
+  padding: 10px;
+  text-align: right;
+  background: rgba(255, 255, 255, 0.22);
+  border-top: 2px solid rgba(255, 255, 255, 0.85);
+  border-right: 1px solid rgba(255, 255, 255, 0.75);
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 10% 13% 42% 0% / 10% 12% 75% 0%;
+  box-shadow: rgba(16, 42, 67, 0.28) -7px 7px 24px 0px;
+  transform-origin: bottom left;
+  cursor: pointer;
+  /* Stage 1 initial hidden shifted horizontal state */
+  opacity: 0;
+  transform: translateX(40px) translateY(10px);
+  pointer-events: none;
+  transition:
+    opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+    bottom 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    left 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s ease;
+}
+
+.suraksha-socials-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+.suraksha-socials-box:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.suraksha-socials-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.suraksha-socials-svg {
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 255, 255, 0.84);
+  transition:
+    fill 0.45s ease-in-out,
+    filter 0.45s ease-in-out,
+    transform 0.35s ease;
+}
+
+/* Corner box resting geometry */
+.suraksha-socials-box1 {
+  width: 72%;
+  height: 72%;
+  bottom: -72%;
+  left: -72%;
+  z-index: 1;
+}
+
+.suraksha-socials-box1::before {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 65%, #285aeb 92%);
+}
+
+.suraksha-socials-box2 {
+  width: 52%;
+  height: 52%;
+  bottom: -52%;
+  left: -52%;
+  z-index: 2;
+}
+
+.suraksha-socials-box2::before {
+  background: radial-gradient(circle at 30% 107%, #56ccf2 0%, #087e8b 55%, #102a43 95%);
+}
+
+.suraksha-socials-box3 {
+  width: 32%;
+  height: 32%;
+  bottom: -32%;
+  left: -32%;
+  z-index: 3;
+}
+
+.suraksha-socials-box3::before {
+  background: radial-gradient(circle at 30% 107%, #8ea1e1 0%, #5865f2 65%, #3b44a8 95%);
+}
+
+.suraksha-socials-box4 {
+  width: 12%;
+  height: 12%;
+  bottom: -12%;
+  left: -12%;
+  z-index: 4;
+  cursor: default;
+}
+
+.suraksha-socials-box4::before {
+  background: radial-gradient(circle at 30% 107%, #12a6a0 0%, #087e8b 75%);
+}
+
+/* Stage 1: Triggered once when intersecting viewport */
+.suraksha-socials-entered .suraksha-socials-box {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+.suraksha-socials-entered .suraksha-socials-box1 {
+  bottom: -48%;
+  left: -48%;
+  transition-delay: 0.06s;
+}
+
+.suraksha-socials-entered .suraksha-socials-box2 {
+  bottom: -34%;
+  left: -34%;
+  transition-delay: 0.14s;
+}
+
+.suraksha-socials-entered .suraksha-socials-box3 {
+  bottom: -19%;
+  left: -19%;
+  transition-delay: 0.22s;
+}
+
+.suraksha-socials-entered .suraksha-socials-box4 {
+  bottom: -4%;
+  left: -4%;
+  transition-delay: 0.3s;
+}
+
+/* Stage 2: Original Uiverse hover effects enabled ONLY after entrance finishes */
+.suraksha-socials-interactive .suraksha-socials-box {
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.suraksha-socials-interactive:hover,
+.suraksha-socials-interactive:focus-within {
+  transform: scale(1.06);
+  box-shadow: rgba(8, 126, 139, 0.35) 0px 14px 30px -6px;
+}
+
+.suraksha-socials-interactive:hover .suraksha-socials-logo,
+.suraksha-socials-interactive:focus-within .suraksha-socials-logo {
+  top: 18px;
+  right: 18px;
+  transform: translate(0, 0);
+}
+
+.suraksha-socials-interactive:hover .suraksha-socials-box1,
+.suraksha-socials-interactive:focus-within .suraksha-socials-box1 {
+  bottom: -1px;
+  left: -1px;
+  transition-delay: 0.08s;
+}
+
+.suraksha-socials-interactive:hover .suraksha-socials-box2,
+.suraksha-socials-interactive:focus-within .suraksha-socials-box2 {
+  bottom: -1px;
+  left: -1px;
+  transition-delay: 0.2s;
+}
+
+.suraksha-socials-interactive:hover .suraksha-socials-box3,
+.suraksha-socials-interactive:focus-within .suraksha-socials-box3 {
+  bottom: -1px;
+  left: -1px;
+  transition-delay: 0.32s;
+}
+
+.suraksha-socials-interactive:hover .suraksha-socials-box4,
+.suraksha-socials-interactive:focus-within .suraksha-socials-box4 {
+  bottom: -1px;
+  left: -1px;
+  transition-delay: 0.44s;
+}
+
+.suraksha-socials-interactive .suraksha-socials-box1:hover::before,
+.suraksha-socials-interactive .suraksha-socials-box1:focus-visible::before,
+.suraksha-socials-interactive .suraksha-socials-box2:hover::before,
+.suraksha-socials-interactive .suraksha-socials-box2:focus-visible::before,
+.suraksha-socials-interactive .suraksha-socials-box3:hover::before,
+.suraksha-socials-interactive .suraksha-socials-box3:focus-visible::before,
+.suraksha-socials-interactive:hover .suraksha-socials-box::before {
+  opacity: 0.92;
+}
+
+.suraksha-socials-interactive:hover .suraksha-socials-svg,
+.suraksha-socials-interactive .suraksha-socials-box:hover .suraksha-socials-svg,
+.suraksha-socials-interactive .suraksha-socials-box:focus-visible .suraksha-socials-svg {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.72));
+}
+
+.suraksha-socials-interactive .suraksha-socials-box:hover .suraksha-socials-svg {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suraksha-socials-card,
+  .suraksha-socials-logo,
+  .suraksha-socials-box,
+  .suraksha-socials-box::before,
+  .suraksha-socials-svg {
+    transition: opacity 0.15s ease, fill 0.15s ease;
+  }
+
+  .suraksha-socials-box {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .suraksha-socials-box1 { bottom: -1px; left: -1px; }
+  .suraksha-socials-box2 { bottom: -1px; left: -1px; }
+  .suraksha-socials-box3 { bottom: -1px; left: -1px; }
+  .suraksha-socials-box4 { bottom: -1px; left: -1px; }
+
+  .suraksha-socials-interactive:hover,
+  .suraksha-socials-interactive:focus-within {
+    transform: none;
+  }
+}
